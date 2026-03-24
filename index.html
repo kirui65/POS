@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-Pesa Shop POS</title>
+  <link rel="stylesheet" href="style.css?v=20260324b">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav">
+      <a class="nav-link active" href="/">POS</a>
+      <a class="nav-link" href="/admin">Admin</a>
+      <span class="nav-time" id="live-time"></span>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">M-Pesa Shop POS</p>
+        <h1>Fast checkout for airtime, accessories, and cash sales.</h1>
+        <p class="hero-copy">
+          Track walk-in purchases, capture M-Pesa details, and keep a simple sales record in one screen.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <article>
+          <span id="today-sales">KSh 0</span>
+          <p>Today's sales</p>
+        </article>
+        <article>
+          <span id="today-orders">0</span>
+          <p>Transactions</p>
+        </article>
+        <article>
+          <span id="average-sale">KSh 0</span>
+          <p>Average ticket</p>
+        </article>
+      </div>
+    </header>
+
+    <section class="signal-grid">
+      <article class="signal-card">
+        <p class="section-label">Sale Status</p>
+        <strong id="sale-status">Waiting for items</strong>
+        <p id="empty-hint" class="helper-text">Add products to start a sale</p>
+      </article>
+      <article class="signal-card">
+        <p class="section-label">Cart Total</p>
+        <strong id="quick-total">KSh 0</strong>
+        <p class="helper-text"><span id="quick-items">0</span> items in cart</p>
+      </article>
+      <article class="signal-card">
+        <p class="section-label">Payment Mode</p>
+        <strong id="quick-payment">M-Pesa</strong>
+        <p class="helper-text">Ready for checkout</p>
+      </article>
+      <article class="signal-card">
+        <p class="section-label">Visible Stock</p>
+        <strong id="inventory-count">0</strong>
+        <p class="helper-text">Category: <span id="active-category">All</span></p>
+      </article>
+    </section>
+
+    <main class="layout">
+      <section class="panel catalog-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Catalog</p>
+            <h2>Shop Items</h2>
+          </div>
+          <label class="search">
+            <span>Search</span>
+            <input id="search-input" type="search" placeholder="Type item name">
+          </label>
+        </div>
+
+        <div class="category-tabs" id="category-tabs"></div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </section>
+
+      <aside class="panel checkout-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Checkout</p>
+            <h2>Current Sale</h2>
+          </div>
+          <button id="clear-cart" class="ghost-button" type="button">Clear</button>
+        </div>
+
+        <div id="cart-items" class="cart-items"></div>
+
+        <div class="summary">
+          <div><span>Subtotal</span><strong id="subtotal">KSh 0</strong></div>
+          <div><span>Discount</span><strong id="discount-value">KSh 0</strong></div>
+          <div class="summary-total"><span>Total</span><strong id="total">KSh 0</strong></div>
+        </div>
+
+        <form id="checkout-form" class="checkout-form">
+          <label>
+            Customer name
+            <input id="customer-name" type="text" placeholder="Optional">
+          </label>
+
+          <label>
+            Customer phone
+            <input id="customer-phone" type="tel" placeholder="07XXXXXXXX">
+          </label>
+
+          <label>
+            Discount (KSh)
+            <input id="discount-input" type="number" min="0" value="0">
+          </label>
+
+          <label>
+            Payment method
+            <select id="payment-method">
+              <option value="M-Pesa">M-Pesa</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+            </select>
+          </label>
+
+          <label id="mpesa-code-group">
+            M-Pesa code
+            <input id="mpesa-code" type="text" placeholder="e.g. SDH92KLMN1">
+          </label>
+
+          <button class="primary-button" type="submit">Complete Sale</button>
+        </form>
+      </aside>
+    </main>
+
+    <section class="bottom-grid">
+      <section class="panel receipt-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Receipt</p>
+            <h2>Latest Transaction</h2>
+          </div>
+          <button id="print-receipt" class="ghost-button" type="button">Print / Save PDF</button>
+        </div>
+        <div id="receipt" class="receipt empty-state">
+          Complete a sale to generate a receipt preview.
+        </div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">History</p>
+            <h2>Recent Sales</h2>
+          </div>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </section>
+  </div>
+
+  <template id="catalog-item-template">
+    <article class="catalog-card">
+      <div>
+        <p class="item-category"></p>
+        <h3 class="item-name"></h3>
+        <p class="item-price"></p>
+        <p class="item-stock"></p>
+      </div>
+      <button type="button" class="add-button">Add</button>
+    </article>
+  </template>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="data.js?v=20260324b"></script>
+  <script src="app.js?v=20260324b"></script>
+</body>
+</html>

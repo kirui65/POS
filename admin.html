@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-Pesa Shop POS Admin</title>
+  <link rel="stylesheet" href="style.css?v=20260324b">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav">
+      <a class="nav-link" href="/">POS</a>
+      <a class="nav-link active" href="/admin">Admin</a>
+    </nav>
+
+    <section id="admin-login-view" class="auth-shell">
+      <section class="panel auth-panel">
+        <p class="eyebrow">Restricted Access</p>
+        <h1 class="auth-title">Admin login required</h1>
+        <p class="hero-copy">Sign in with email and password to manage the shop.</p>
+
+        <form id="login-form" class="admin-form">
+          <label>
+            Admin email
+            <input id="admin-email" type="email" placeholder="admin@shop.com" required>
+          </label>
+          <label>
+            Password
+            <input id="admin-password" type="password" placeholder="Enter password" required>
+          </label>
+          <button class="primary-button" type="submit">Login</button>
+          <p id="login-message" class="helper-text" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <div id="admin-secure-view" class="admin-secure-view hidden">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Catalog Admin</p>
+          <h1>Manage products and prices without touching code.</h1>
+          <p class="hero-copy">
+            Add new items, adjust prices, update categories, or remove old products. Changes appear in the POS screen automatically.
+          </p>
+        </div>
+        <div class="hero-stats">
+          <article>
+            <span id="admin-product-count">0</span>
+            <p>Products</p>
+          </article>
+          <article>
+            <span id="admin-category-count">0</span>
+            <p>Categories</p>
+          </article>
+          <article>
+            <span id="admin-average-price">KSh 0</span>
+            <p>Average price</p>
+          </article>
+          <article>
+            <span id="admin-low-stock-count">0</span>
+            <p>Low stock items</p>
+          </article>
+        </div>
+      </header>
+
+      <section class="analytics-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Sales Graph</p>
+              <h2>Last 7 Days</h2>
+              <p class="helper-text">Daily sales totals from saved POS transactions.</p>
+            </div>
+          </div>
+          <div class="chart-shell">
+            <canvas id="sales-chart" width="720" height="280"></canvas>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Stock Alerts</p>
+              <h2>Restock Watch</h2>
+              <p class="helper-text">Products with 5 units or fewer remaining.</p>
+            </div>
+          </div>
+          <div id="low-stock-list" class="low-stock-list"></div>
+        </section>
+      </section>
+
+      <section class="panel access-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Security</p>
+            <h2>Admin Login Details</h2>
+            <p class="helper-text">Update the email and password used for admin login.</p>
+          </div>
+          <button class="ghost-button" type="button" id="logout-admin">Lock Admin</button>
+        </div>
+
+        <form id="auth-settings-form" class="pin-form">
+          <label>
+            Current password
+            <input id="current-password" type="password" placeholder="Current password" required>
+          </label>
+          <label>
+            Admin email
+            <input id="auth-email" type="email" placeholder="admin@shop.com" required>
+          </label>
+          <label>
+            New password
+            <input id="new-password" type="password" placeholder="Leave blank to keep current password">
+          </label>
+          <label>
+            Confirm new password
+            <input id="confirm-password" type="password" placeholder="Repeat new password">
+          </label>
+          <div class="button-row">
+            <button class="secondary-button" type="submit">Update Login</button>
+          </div>
+          <p id="auth-message" class="helper-text" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel access-panel">
+        <div class="panel-header">
+          <div>
+            <p class="section-label">Customization</p>
+            <h2>Shop Details</h2>
+            <p class="helper-text">These details appear on the POS receipt and print-ready PDF.</p>
+          </div>
+        </div>
+
+        <form id="shop-settings-form" class="admin-form">
+          <div class="settings-grid">
+            <label>
+              Shop name
+              <input id="shop-name" type="text" placeholder="Shop name">
+            </label>
+            <label>
+              Location
+              <input id="shop-location" type="text" placeholder="Town, Country">
+            </label>
+            <label>
+              Contact number
+              <input id="shop-contact" type="text" placeholder="0700 000 000">
+            </label>
+            <label>
+              Email
+              <input id="shop-email" type="email" placeholder="shop@example.com">
+            </label>
+            <label>
+              Website
+              <input id="shop-website" type="text" placeholder="www.example.com">
+            </label>
+            <label>
+              Currency label
+              <input id="shop-currency-label" type="text" placeholder="KSh">
+            </label>
+            <label>
+              Business label
+              <input id="shop-tax-label" type="text" placeholder="PIN / Reg No">
+            </label>
+            <label>
+              Business value
+              <input id="shop-tax-value" type="text" placeholder="PENDING">
+            </label>
+            <label>
+              Staff label
+              <input id="shop-attendant-label" type="text" placeholder="Served by">
+            </label>
+            <label class="settings-span">
+              Receipt footer note
+              <input id="shop-receipt-footer" type="text" placeholder="Footer note shown on receipt">
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button class="primary-button" type="submit">Save Shop Details</button>
+            <button class="secondary-button" type="button" id="reset-shop-settings">Reset Defaults</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="analytics-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Spot Check</p>
+              <h2>Stock Audit</h2>
+              <p class="helper-text">Compare system count with actual shelf count and apply the correction.</p>
+            </div>
+          </div>
+
+          <form id="spot-check-form" class="admin-form">
+            <div class="settings-grid">
+              <label>
+                Product
+                <select id="spotcheck-product"></select>
+              </label>
+              <label>
+                System count
+                <input id="spotcheck-system-count" type="number" readonly>
+              </label>
+              <label>
+                Actual count
+                <input id="spotcheck-actual-count" type="number" min="0" step="1" value="0" required>
+              </label>
+              <label>
+                Variance
+                <input id="spotcheck-variance" type="text" readonly>
+              </label>
+              <label class="settings-span">
+                Note
+                <input id="spotcheck-note" type="text" placeholder="Optional note for this stock check">
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button class="primary-button" type="submit">Apply Spot Check</button>
+              <button class="secondary-button" type="button" id="reset-spot-check">Clear</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Audit Log</p>
+              <h2>Recent Spot Checks</h2>
+              <p class="helper-text">Latest stock corrections made from the admin panel.</p>
+            </div>
+          </div>
+          <div id="spotcheck-log" class="spotcheck-log"></div>
+        </section>
+      </section>
+
+      <main class="admin-layout">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Editor</p>
+              <h2 id="form-title">Add Product</h2>
+            </div>
+          </div>
+
+          <form id="admin-form" class="admin-form">
+            <input id="product-id" type="hidden">
+
+            <label>
+              Product name
+              <input id="product-name" type="text" placeholder="e.g. M-Pesa Deposit" required>
+            </label>
+
+            <label>
+              Category
+              <input id="product-category" type="text" placeholder="e.g. Services" required>
+            </label>
+
+            <label>
+              Price (KSh)
+              <input id="product-price" type="number" min="0" step="1" placeholder="0" required>
+            </label>
+
+            <div class="button-row">
+              <button class="primary-button" type="submit" id="save-product">Save Product</button>
+              <button class="secondary-button" type="button" id="reset-form">Clear Form</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Inventory</p>
+              <h2>Current Products</h2>
+              <p class="helper-text">Edit an item in place or remove it from the catalog.</p>
+            </div>
+            <button class="danger-button" type="button" id="reset-inventory">Reset Defaults</button>
+          </div>
+
+          <div class="inventory-toolbar">
+            <label class="search">
+              <span>Search</span>
+              <input id="inventory-search" type="search" placeholder="Search product or category">
+            </label>
+            <label class="search compact-search">
+              <span>Category</span>
+              <select id="inventory-category"></select>
+            </label>
+          </div>
+
+          <div class="inventory-table-wrap">
+            <table class="inventory-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="data.js?v=20260324b"></script>
+  <script src="admin.js?v=20260324b"></script>
+</body>
+</html>
